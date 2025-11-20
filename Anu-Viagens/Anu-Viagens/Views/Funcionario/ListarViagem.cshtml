@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "Gerenciar Viagens";
+    Layout = "_LayoutFuncionario";
+}
+
+<style>
+    .truncate-text {
+        max-width: 280px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<div class="min-vh-100 bg-light">
+
+    <!-- Header -->
+    <header class="border-bottom bg-white py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-airplane-fill text-primary fs-3"></i>
+                <h1 class="h4 fw-bold mb-0">Gerenciar Viagens</h1>
+            </div>
+
+            <a href="/Employee/Dashboard" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Voltar ao Dashboard
+            </a>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container pb-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header d-flex justify-content-between align-items-center bg-white">
+                <h5 class="mb-0">Lista de Viagens</h5>
+
+                <!-- Botão Nova Viagem -->
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovaViagem">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Nova Viagem
+                </button>
+            </div>
+
+
+            <!-- TABELA -->
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Origem</th>
+                                <th>Destino</th>
+                                <th>Duração</th>
+                                <th>Data</th>
+                                <th>Preço</th>
+                                <th>Descrição</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- Viagem 1 -->
+                            <tr>
+                                <td>São Paulo</td>
+                                <td>Paris</td>
+                                <td>7 dias</td>
+                                <td>15/03/2024</td>
+                                <td>R$ 4.500</td>
+                                <td class="truncate-text">Viagem cultural pela cidade luz</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#modalEditarViagem">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Viagem 2 -->
+                            <tr>
+                                <td>Rio de Janeiro</td>
+                                <td>Dubai</td>
+                                <td>5 dias</td>
+                                <td>20/04/2024</td>
+                                <td>R$ 6.800</td>
+                                <td class="truncate-text">Experiência luxuosa no Oriente Médio</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary me-1" data-bs-toggle="modal" data-bs-target="#modalEditarViagem">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODAL NOVA VIAGEM -->
+<!-- ========================================================= -->
+
+<div class="modal fade" id="modalNovaViagem" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-plus-circle me-2"></i> Nova Viagem
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input type="text" class="form-control" placeholder="Ex: São Paulo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control" placeholder="Ex: Paris">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Duração</label>
+                        <input type="text" class="form-control" placeholder="Ex: 7 dias">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Preço (R$)</label>
+                        <input type="number" class="form-control" placeholder="4500">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Data</label>
+                        <input type="date" class="form-control">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea rows="4" class="form-control" placeholder="Descreva a viagem..."></textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Cadastrar Viagem</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- MODAL EDITAR VIAGEM -->
+<!-- ========================================================= -->
+
+<div class="modal fade" id="modalEditarViagem" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil-square me-2"></i> Editar Viagem
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input type="text" class="form-control" value="São Paulo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control" value="Paris">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Duração</label>
+                        <input type="text" class="form-control" value="7 dias">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Preço (R$)</label>
+                        <input type="number" class="form-control" value="4500">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Data</label>
+                        <input type="date" class="form-control" value="2024-03-15">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea rows="4" class="form-control">Viagem cultural pela cidade luz</textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Salvar Alterações</button>
+            </div>
+
+        </div>
+    </div>
+</div>

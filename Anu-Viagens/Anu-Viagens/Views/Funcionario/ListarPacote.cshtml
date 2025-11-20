@@ -1,0 +1,217 @@
+﻿@{
+    ViewData["Title"] = "Gerenciar Pacotes";
+    Layout = "_LayoutFuncionario";
+}
+
+<div class="min-vh-100 bg-light">
+
+    <!-- Header -->
+    <header class="border-bottom bg-white py-3 mb-4">
+        <div class="container">
+
+            <a href="/Employee/Dashboard" class="btn btn-outline-secondary mb-2">
+                <i class="bi bi-arrow-left me-2"></i> Voltar ao Dashboard
+            </a>
+
+            <h1 class="h3 fw-bold">Gerenciar Pacotes</h1>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="container pb-5">
+
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center bg-white">
+                <h5 class="mb-0">Lista de Pacotes</h5>
+
+                <!-- Botão Novo Pacote -->
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovoPacote">
+                    <i class="bi bi-plus-circle me-2"></i> Novo Pacote
+                </button>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Destino</th>
+                                <th>Duração</th>
+                                <th>Preço</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <!-- Pacote 1 -->
+                            <tr>
+                                <td>Pacote Nordeste Completo</td>
+                                <td>Bahia</td>
+                                <td>7 dias</td>
+                                <td>R$ 2500</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary me-1"
+                                            data-bs-toggle="modal" data-bs-target="#modalEditarPacote">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Pacote 2 -->
+                            <tr>
+                                <td>Aventura na Amazônia</td>
+                                <td>Amazonas</td>
+                                <td>5 dias</td>
+                                <td>R$ 3200</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-secondary me-1"
+                                            data-bs-toggle="modal" data-bs-target="#modalEditarPacote">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODAL DE CADASTRO DE PACOTE -->
+<!-- ========================================================= -->
+
+<div class="modal fade" id="modalNovoPacote" tabindex="-1" aria-labelledby="modalNovoPacoteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalNovoPacoteLabel">
+                    <i class="bi bi-plus-circle me-2"></i> Cadastrar Novo Pacote
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Form visual, sem backend -->
+                <form class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Nome do Pacote</label>
+                        <input type="text" class="form-control" placeholder="Ex: Pacote Nordeste Completo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control" placeholder="Ex: Bahia">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Duração</label>
+                        <input type="text" class="form-control" placeholder="Ex: 7 dias">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Preço</label>
+                        <input type="number" class="form-control" placeholder="Ex: 2500">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea rows="4" class="form-control" placeholder="Descreva o pacote..."></textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Cadastrar Pacote
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- MODAL DE EDIÇÃO DE PACOTE -->
+<!-- ========================================================= -->
+
+<div class="modal fade" id="modalEditarPacote" tabindex="-1" aria-labelledby="modalEditarPacoteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEditarPacoteLabel">
+                    <i class="bi bi-pencil-square me-2"></i> Editar Pacote
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Form visual, com valores fictícios (para exemplo) -->
+                <form class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Nome do Pacote</label>
+                        <input type="text" class="form-control" value="Pacote Nordeste Completo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control" value="Bahia">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Duração</label>
+                        <input type="text" class="form-control" value="7 dias">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Preço</label>
+                        <input type="number" class="form-control" value="2500">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea rows="4" class="form-control">Pacote completo para o Nordeste.</textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Salvar Alterações
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

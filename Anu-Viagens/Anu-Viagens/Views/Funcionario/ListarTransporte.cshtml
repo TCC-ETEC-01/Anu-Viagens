@@ -1,0 +1,281 @@
+﻿@{
+    ViewData["Title"] = "Gerenciar Transportes";
+    Layout = "_LayoutFuncionario";
+}
+
+<div class="min-vh-100 bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="border-bottom bg-white">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-bus-front-fill text-primary fs-3"></i>
+                <span class="fs-4 fw-bold">Gerenciar Transportes</span>
+            </div>
+
+            <a href="/Employee/Dashboard" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>
+                Voltar ao Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container py-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold fs-3">Transportes</h1>
+
+            <!-- Botão novo transporte -->
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovoTransporte">
+                <i class="bi bi-plus-circle me-2"></i> Novo Transporte
+            </button>
+        </div>
+
+        <!-- CARD TABLE -->
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Companhia</th>
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Partida</th>
+                            <th>Chegada</th>
+                            <th>Preço</th>
+                            <th>Assentos</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <!-- TRANSPORTE 1 -->
+                        <tr>
+                            <td><span class="text-capitalize">Avião</span></td>
+                            <td>LATAM</td>
+                            <td>São Paulo</td>
+                            <td>Rio de Janeiro</td>
+                            <td>08:00</td>
+                            <td>09:30</td>
+                            <td>R$ 450</td>
+                            <td>180</td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary me-1"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarTransporte">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalExcluirTransporte">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- TRANSPORTE 2 -->
+                        <tr>
+                            <td><span class="text-capitalize">Ônibus</span></td>
+                            <td>Expresso do Sul</td>
+                            <td>São Paulo</td>
+                            <td>Curitiba</td>
+                            <td>22:00</td>
+                            <td>06:00</td>
+                            <td>R$ 120</td>
+                            <td>42</td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary me-1"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarTransporte">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalExcluirTransporte">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- ================================================================= -->
+<!-- MODAL — NOVO TRANSPORTE -->
+<!-- ================================================================= -->
+<div class="modal fade" id="modalNovoTransporte" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-plus-circle me-2"></i> Novo Transporte
+                </h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tipo de Transporte</label>
+                        <select class="form-select">
+                            <option value="aviao">Avião</option>
+                            <option value="onibus">Ônibus</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Companhia</label>
+                        <input type="text" class="form-control" placeholder="Ex: LATAM">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input type="text" class="form-control" placeholder="Ex: São Paulo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control" placeholder="Ex: Rio de Janeiro">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Partida</label>
+                        <input type="time" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Chegada</label>
+                        <input type="time" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Preço (R$)</label>
+                        <input type="number" class="form-control" placeholder="Ex: 450">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Assentos</label>
+                        <input type="number" class="form-control" placeholder="Ex: 180">
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Cadastrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ================================================================= -->
+<!-- MODAL — EDITAR TRANSPORTE -->
+<!-- ================================================================= -->
+<div class="modal fade" id="modalEditarTransporte" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil-square me-2"></i> Editar Transporte
+                </h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Mesmo formulário do cadastro -->
+                <form class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tipo de Transporte</label>
+                        <select class="form-select">
+                            <option value="aviao">Avião</option>
+                            <option value="onibus">Ônibus</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Companhia</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Partida</label>
+                        <input type="time" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Chegada</label>
+                        <input type="time" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Preço (R$)</label>
+                        <input type="number" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Assentos</label>
+                        <input type="number" class="form-control">
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Salvar Alterações</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ================================================================= -->
+<!-- MODAL — EXCLUIR TRANSPORTE -->
+<!-- ================================================================= -->
+<div class="modal fade" id="modalExcluirTransporte" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">
+                    <i class="bi bi-trash me-2"></i> Excluir Transporte
+                </h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                Tem certeza que deseja excluir este transporte?
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-danger">Excluir</button>
+            </div>
+
+        </div>
+    </div>
+</div>

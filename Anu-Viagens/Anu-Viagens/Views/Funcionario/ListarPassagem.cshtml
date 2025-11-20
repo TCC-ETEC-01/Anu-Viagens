@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "Gerenciar Passagens";
+    Layout = "_LayoutFuncionario";
+}
+
+<div class="min-vh-100 bg-light">
+
+    <!-- HEADER -->
+    <header class="border-bottom bg-white">
+        <div class="container py-4">
+
+            <a asp-action="Dashboard" asp-controller="Employee" class="btn btn-outline-secondary mb-2">
+                <i class="bi bi-arrow-left me-2"></i> Voltar ao Dashboard
+            </a>
+
+            <h1 class="h4 fw-bold">Gerenciar Passagens</h1>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container py-4">
+
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Lista de Passagens</h5>
+
+                <!-- Botão para abrir modal (somente visual) -->
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal">
+                    <i class="bi bi-plus-lg me-2"></i> Nova Passagem
+                </button>
+            </div>
+
+            <div class="card-body">
+
+                <!-- TABELA ESTÁTICA -->
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Data</th>
+                            <th>Preço</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>São Paulo</td>
+                            <td>Rio de Janeiro</td>
+                            <td>15/02/2024</td>
+                            <td>R$ 450,00</td>
+                            <td class="text-end">
+                                <button class="btn btn-outline-secondary btn-sm me-2"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarPassagem">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Rio de Janeiro</td>
+                            <td>Salvador</td>
+                            <td>20/02/2024</td>
+                            <td>R$ 580,00</td>
+                            <td class="text-end">
+                                <button class="btn btn-outline-secondary btn-sm me-2"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarPassagem">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODAL DE CADASTRO (já existente) -->
+<!-- ========================================================= -->
+<div class="modal fade" id="ticketModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form>
+                <div class="modal-header">
+                    <h5 class="modal-title">Nova Passagem</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Origem</label>
+                        <input class="form-control" placeholder="Ex: São Paulo" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Destino</label>
+                        <input class="form-control" placeholder="Ex: Salvador" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Data</label>
+                        <input type="date" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Preço (R$)</label>
+                        <input type="number" class="form-control" placeholder="Ex: 500" />
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary w-100" type="button">
+                        Salvar 
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- MODAL DE EDIÇÃO (NOVO) -->
+<!-- ========================================================= -->
+
+<div class="modal fade" id="modalEditarPassagem" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form>
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square me-2"></i> Editar Passagem
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Origem</label>
+                        <input class="form-control" value="São Paulo" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Destino</label>
+                        <input class="form-control" value="Rio de Janeiro" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Data</label>
+                        <input type="date" class="form-control" value="2024-02-15" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Preço (R$)</label>
+                        <input type="number" class="form-control" value="450" />
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Salvar Alterações 
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

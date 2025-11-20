@@ -2,6 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSession(o =>
 {
@@ -32,6 +33,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Venda}/{action=Venda}/{id?}");
+    pattern: "{controller=Funcionario}/{action=ListarPassagem}/{id?}");
 
 app.Run();

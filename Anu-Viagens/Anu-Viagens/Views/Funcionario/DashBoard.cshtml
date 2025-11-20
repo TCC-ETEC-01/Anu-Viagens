@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "Painel Administrativo";
+    Layout = "_LayoutFuncionario";
+}
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="min-vh-100 bg-light">
+
+
+    <!-- MAIN -->
+    <main class="container py-5">
+
+        <!-- TÍTULO -->
+        <div class="mb-5">
+            <h2 class="h2 fw-bold">Dashboard</h2>
+            <p class="text-muted">Visão geral do sistema</p>
+        </div>
+
+        <!-- ESTATÍSTICAS -->
+        <div class="row g-4 mb-5">
+
+            <!-- Receita Total -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="p-3 rounded bg-success-subtle">
+                                <i class="bi bi-currency-dollar text-success fs-4"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold">R$ 112.100</h3>
+                        <p class="text-muted mb-1">Receita Total</p>
+                        <small class="text-muted">+12.5% em relação ao mês anterior</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Médio -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="p-3 rounded bg-primary-subtle">
+                                <i class="bi bi-graph-up-arrow text-primary fs-4"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold">R$ 1.847</h3>
+                        <p class="text-muted mb-1">Ticket Médio</p>
+                        <small class="text-muted">Valor médio por transação</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total de Vendas -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="p-3 rounded bg-purple-subtle">
+                                <i class="bi bi-cart-check text-purple fs-4"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold">148</h3>
+                        <p class="text-muted mb-1">Total de Vendas</p>
+                        <small class="text-muted">+8 vendas esta semana</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clientes Ativos -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="p-3 rounded bg-warning-subtle">
+                                <i class="bi bi-people-fill text-warning fs-4"></i>
+                            </div>
+                        </div>
+                        <h3 class="fw-bold">892</h3>
+                        <p class="text-muted mb-1">Clientes Ativos</p>
+                        <small class="text-muted">Clientes cadastrados</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- GRÁFICO -->
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Receita Mensal</h5>
+                <small class="text-muted">Evolução da receita nos últimos 6 meses</small>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <!-- GESTÃO -->
+        <h3 class="fw-bold mb-4">Gerenciamento</h3>
+
+        <div class="row g-4">
+
+            <!-- Passagens -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Tickets" asp-action="Index" class="text-decoration-none">
+                    <div class="card shadow-sm h-100 hover-shadow">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <div class="p-3 bg-primary-subtle rounded">
+                                    <i class="bi bi-airplane text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Passagens</h5>
+                                    <small class="text-muted">Gerenciar passagens aéreas</small>
+                                </div>
+                            </div>
+                            <p class="text-muted small">Cadastrar, editar e excluir passagens.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Pacotes -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Packages" asp-action="Index" class="text-decoration-none">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <div class="p-3 bg-info-subtle rounded">
+                                    <i class="bi bi-gift text-info fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Pacotes</h5>
+                                    <small class="text-muted">Gerenciar pacotes de viagem</small>
+                                </div>
+                            </div>
+                            <p class="text-muted small">Cadastrar, editar e excluir pacotes.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Produtos -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Products" asp-action="Index" class="text-decoration-none">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <div class="p-3 bg-secondary-subtle rounded">
+                                    <i class="bi bi-bag text-secondary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Produtos</h5>
+                                    <small class="text-muted">Gerenciar produtos de viagem</small>
+                                </div>
+                            </div>
+                            <p class="text-muted small">Cadastrar, editar e excluir produtos.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Viagens -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Trips" asp-action="Index" class="text-decoration-none">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <div class="p-3 bg-primary-subtle rounded">
+                                    <i class="bi bi-geo-alt text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Viagens</h5>
+                                    <small class="text-muted">Gerenciar viagens</small>
+                                </div>
+                            </div>
+                            <p class="text-muted small">Cadastrar, editar e excluir viagens.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Transportes -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <a asp-controller="Transport" asp-action="Index" class="text-decoration-none">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex gap-3 align-items-center mb-3">
+                                <div class="p-3 bg-info-subtle rounded">
+                                    <i class="bi bi-bus-front text-info fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Transportes</h5>
+                                    <small class="text-muted">Gerenciar transportes</small>
+                                </div>
+                            </div>
+                            <p class="text-muted small">Cadastrar, editar e excluir transportes.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const ctx = document.getElementById("revenueChart");
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+            datasets: [{
+                label: "Receita",
+                data: [12500, 15800, 18200, 21500, 19800, 24300],
+                borderWidth: 2,
+                borderColor: "#0d6efd",
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `R$ ${ctx.raw.toLocaleString("pt-BR")}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: {
+                        callback: (value) => `R$ ${value / 1000}k`
+                    }
+                }
+            }
+        }
+    });
+</script>

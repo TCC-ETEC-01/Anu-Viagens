@@ -1,0 +1,183 @@
+﻿@{
+    ViewData["Title"] = "Gerenciar Produtos";
+    Layout = null; /* Se quiser usar o layout geral, troque para "_Layout". */
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="min-vh-100 bg-light">
+
+    <!-- HEADER -->
+    <nav class="border-bottom bg-white">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <button class="btn btn-outline-secondary" onclick="window.location.href='/Employee/Dashboard'">
+                <i class="bi bi-arrow-left"></i> Voltar ao Dashboard
+            </button>
+            <h4 class="m-0 fw-bold">
+                Gerenciar Produtos
+            </h4>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container py-5">
+
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="m-0">Lista de Produtos</h5>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCadastro">
+                    <i class="bi bi-plus-lg me-1"></i> Novo Produto
+                </button>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover align-middle">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Preço (R$)</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mala de Viagem Premium</td>
+                            <td>Bagagem</td>
+                            <td>450</td>
+                            <td class="text-end">
+                                <button class="btn btn-outline-primary btn-sm me-1"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditar">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Kit Viajante</td>
+                            <td>Acessórios</td>
+                            <td>89</td>
+                            <td class="text-end">
+                                <button class="btn btn-outline-primary btn-sm me-1"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditar">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL DE CADASTRO -->
+<div class="modal fade" id="modalCadastro" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Novo Produto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" placeholder="Ex: Mala Premium">
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Categoria</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Preço (R$)</label>
+                        <input type="number" class="form-control">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-success">Cadastrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE EDIÇÃO -->
+<div class="modal fade" id="modalEditar" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Produto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" value="Mala de Viagem Premium">
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Categoria</label>
+                        <input type="text" class="form-control" value="Bagagem">
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Preço (R$)</label>
+                        <input type="number" class="form-control" value="450">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" rows="3">Mala resistente com rodinhas</textarea>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary">Salvar alterações</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
